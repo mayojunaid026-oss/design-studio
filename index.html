@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design.Co — Graphic Design Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#080808;color:#e8e8e8;font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:#080808;border-bottom:0.5px solid #1c1c1c;position:sticky;top:0;z-index:100}
+  .n-logo{font-size:15px;font-weight:500;letter-spacing:4px;color:#fff;text-transform:uppercase;text-decoration:none}
+  .n-logo em{color:#a855f7;font-style:normal}
+  .n-links{display:flex;gap:32px}
+  .n-links a{font-size:12px;letter-spacing:1px;color:#666;text-decoration:none;text-transform:uppercase;transition:color .2s}
+  .n-links a:hover{color:#a855f7}
+  .n-right{display:flex;align-items:center;gap:16px}
+  .n-avail{display:flex;align-items:center;gap:6px;font-size:11px;color:#4ade80;letter-spacing:1px}
+  .n-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .n-hire{background:#a855f7;color:#fff;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;border-radius:6px;border:none;cursor:pointer;transition:background .2s}
+  .n-hire:hover{background:#9333ea}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:500px;border-bottom:0.5px solid #1c1c1c}
+  .hero-left{padding:64px 56px 56px;display:flex;flex-direction:column;justify-content:space-between;border-right:0.5px solid #1c1c1c}
+  .h-eyebrow{font-size:10px;letter-spacing:3px;color:#a855f7;text-transform:uppercase;margin-bottom:20px}
+  .h-title{font-size:52px;font-weight:600;line-height:1.05;color:#fff;margin-bottom:18px}
+  .h-title span{color:#a855f7}
+  .h-sub{font-size:14px;color:#666;line-height:1.8;max-width:380px;margin-bottom:32px}
+  .h-ctas{display:flex;gap:12px;margin-bottom:28px}
+  .cta-p{background:#a855f7;color:#fff;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:13px 26px;border-radius:7px;border:none;cursor:pointer;transition:background .2s;display:inline-flex;align-items:center;gap:8px}
+  .cta-p:hover{background:#9333ea}
+  .cta-g{background:transparent;color:#a855f7;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:13px 26px;border-radius:7px;border:0.5px solid #3d1f5c;cursor:pointer;transition:all .2s}
+  .cta-g:hover{border-color:#a855f7;background:#1a0a2a}
+  .h-badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:10px;padding:5px 12px;border-radius:20px;letter-spacing:.5px;border:0.5px solid #2a2a2a;color:#888;background:#111}
+  .hero-right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .hero-tile{border-right:0.5px solid #1c1c1c;border-bottom:0.5px solid #1c1c1c;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:pointer;transition:background .2s;position:relative;overflow:hidden;padding:40px}
+  .hero-tile:nth-child(even){border-right:none}
+  .hero-tile:nth-child(3),.hero-tile:nth-child(4){border-bottom:none}
+  .hero-tile:hover{background:#0f0f0f}
+  .tile-label{font-size:10px;color:#555;letter-spacing:2px;text-transform:uppercase}
+  .tile-num{position:absolute;top:12px;right:14px;font-size:10px;color:#2a2a2a}
+
+  /* METRICS */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:0.5px solid #1c1c1c}
+  .metric{padding:28px;border-right:0.5px solid #1c1c1c;text-align:center}
+  .metric:last-child{border-right:none}
+  .m-num{font-size:36px;font-weight:600;color:#fff;letter-spacing:-1px}
+  .m-unit{font-size:16px;color:#a855f7}
+  .m-label{font-size:10px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+
+  /* MAIN LAYOUT */
+  .main-layout{display:grid;grid-template-columns:240px 1fr;border-bottom:0.5px solid #1c1c1c}
+  .sidebar{border-right:0.5px solid #1c1c1c;padding:32px 22px}
+  .sb-section{margin-bottom:32px}
+  .sb-title{font-size:9px;letter-spacing:2.5px;color:#444;text-transform:uppercase;margin-bottom:14px}
+  .sb-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12px;color:#888;margin-bottom:2px;transition:all .2s;border:0.5px solid transparent}
+  .sb-item:hover,.sb-item.active{background:#1a0a2a;color:#a855f7;border-color:#3d1f5c}
+  .sb-item i{font-size:15px}
+  .sb-count{font-size:10px;background:#1c1c1c;color:#666;padding:2px 8px;border-radius:10px}
+  .sb-item.active .sb-count{background:#3d1f5c;color:#d8b4fe}
+  .progress-bar{height:2px;background:#1c1c1c;border-radius:2px;overflow:hidden;margin-top:6px}
+  .progress-fill{height:100%;background:#a855f7;border-radius:2px}
+
+  /* CONTENT */
+  .content{padding:32px}
+  .content-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .ch-left{display:flex;align-items:center;gap:14px}
+  .ch-title{font-size:16px;font-weight:500;color:#fff}
+  .filters{display:flex;gap:6px}
+  .filter{font-size:11px;padding:6px 15px;border-radius:20px;border:0.5px solid #2a2a2a;background:transparent;color:#666;cursor:pointer;letter-spacing:.5px;transition:all .2s}
+  .filter.on,.filter:hover{border-color:#a855f7;color:#a855f7;background:#1a0a2a}
+  .view-btn{background:transparent;border:0.5px solid #2a2a2a;color:#666;padding:8px 11px;border-radius:6px;cursor:pointer;font-size:14px;transition:all .2s}
+  .view-btn.on,.view-btn:hover{border-color:#a855f7;color:#a855f7;background:#1a0a2a}
+
+  /* UPLOAD */
+  .upload-drop{border:1.5px dashed #2a1045;border-radius:12px;padding:40px;text-align:center;background:#0c0617;cursor:pointer;transition:all .2s;margin-bottom:28px}
+  .upload-drop:hover{border-color:#a855f7;background:#130825}
+  .ud-icon{font-size:36px;color:#a855f7;margin-bottom:12px}
+  .ud-title{font-size:15px;font-weight:500;color:#ccc;margin-bottom:6px}
+  .ud-sub{font-size:13px;color:#555}
+  .ud-sub span{color:#a855f7}
+  .ud-types{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .ud-type{font-size:10px;padding:4px 11px;border-radius:4px;background:#1c1c1c;color:#666;letter-spacing:.5px}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .g-card{background:#0f0f0f;border-radius:10px;overflow:hidden;border:0.5px solid #1c1c1c;cursor:pointer;transition:all .25s;position:relative}
+  .g-card:hover{border-color:#a855f780;transform:translateY(-3px)}
+  .g-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+  .g-overlay{position:absolute;inset:0;background:rgba(10,0,26,.85);opacity:0;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s}
+  .g-card:hover .g-overlay{opacity:1}
+  .g-act{background:#a855f7;color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .g-act:hover{background:#9333ea}
+  .g-act.sec{background:#1c1c1c;color:#ccc}
+  .g-act.sec:hover{background:#2a2a2a}
+  .g-info{padding:12px 14px;border-top:0.5px solid #1c1c1c}
+  .g-name{font-size:13px;font-weight:500;color:#ddd;margin-bottom:3px}
+  .g-meta{font-size:10px;color:#555;display:flex;justify-content:space-between}
+  .g-tag{display:inline-block;font-size:9px;padding:3px 9px;border-radius:3px;letter-spacing:.5px;margin-top:6px;text-transform:uppercase;font-weight:500}
+  .tag-brand{background:#1e0f35;color:#c084fc}
+  .tag-ui{background:#0a1e30;color:#60a5fa}
+  .tag-social{background:#1e0f1e;color:#e879f9}
+  .tag-print{background:#1e1600;color:#fbbf24}
+  .tag-new{background:#0f1e0f;color:#4ade80}
+
+  /* CONTACT */
+  .contact-strip{display:grid;grid-template-columns:1fr 1fr;border-top:0.5px solid #1c1c1c}
+  .cs-left{padding:48px 56px;border-right:0.5px solid #1c1c1c}
+  .cs-title{font-size:28px;font-weight:600;color:#fff;margin-bottom:10px}
+  .cs-sub{font-size:14px;color:#555;line-height:1.8;margin-bottom:24px}
+  .cs-links{display:flex;gap:10px;flex-wrap:wrap}
+  .cs-link{display:flex;align-items:center;gap:8px;font-size:11px;color:#888;padding:10px 16px;border-radius:7px;border:0.5px solid #2a2a2a;background:transparent;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;text-decoration:none}
+  .cs-link:hover{border-color:#a855f7;color:#a855f7;background:#1a0a2a}
+  .cs-right{padding:48px 56px}
+  .cs-service{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:0.5px solid #141414}
+  .cs-service:last-child{border-bottom:none}
+  .srv-name{font-size:13px;color:#aaa;display:flex;align-items:center;gap:10px}
+  .srv-price{font-size:13px;color:#a855f7;font-weight:500}
+
+  /* FOOTER */
+  footer{padding:24px 48px;border-top:0.5px solid #1c1c1c;display:flex;align-items:center;justify-content:space-between}
+  .f-copy{font-size:11px;color:#444;letter-spacing:.5px}
+  .f-back{font-size:11px;color:#666;letter-spacing:1px;text-transform:uppercase;background:transparent;border:0.5px solid #2a2a2a;padding:7px 14px;border-radius:5px;cursor:pointer;transition:all .2s}
+  .f-back:hover{color:#a855f7;border-color:#a855f7}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    nav{padding:14px 20px}
+    .n-links{display:none}
+    .hero{grid-template-columns:1fr}
+    .hero-right{display:none}
+    .hero-left{padding:40px 24px}
+    .h-title{font-size:36px}
+    .metrics{grid-template-columns:1fr 1fr}
+    .metric:nth-child(2){border-right:none}
+    .main-layout{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .content{padding:20px}
+    .contact-strip{grid-template-columns:1fr}
+    .cs-left{border-right:none;border-bottom:0.5px solid #1c1c1c;padding:32px 24px}
+    .cs-right{padding:32px 24px}
+    footer{padding:20px 24px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="n-logo">Design<em>.</em>Co</a>
+  <div class="n-links">
+    <a href="#portfolio">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="n-right">
+    <div class="n-avail"><div class="n-dot"></div>Available</div>
+    <button class="n-hire" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div>
+      <p class="h-eyebrow">Visual Designer & Brand Strategist</p>
+      <h1 class="h-title">Crafting<br><span>Bold</span><br>Visuals</h1>
+      <p class="h-sub">From brand identities to digital experiences — every pixel is intentional, every concept strategic.</p>
+      <div class="h-ctas">
+        <button class="cta-p" onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})"><i class="ti ti-upload"></i>Upload Design</button>
+        <button class="cta-g" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">View Work</button>
+      </div>
+    </div>
+    <div class="h-badges">
+      <span class="badge"><i class="ti ti-brand-figma"></i> Figma</span>
+      <span class="badge"><i class="ti ti-brand-adobe"></i> Adobe CC</span>
+      <span class="badge">Branding</span>
+      <span class="badge">UI/UX</span>
+      <span class="badge">Motion</span>
+      <span class="badge">Print</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tile" style="background:#0d0718"><i class="ti ti-palette" style="font-size:48px;color:#a855f7"></i><span class="tile-label">Branding</span><span class="tile-num">01</span></div>
+    <div class="hero-tile" style="background:#060e18"><i class="ti ti-devices" style="font-size:48px;color:#60a5fa"></i><span class="tile-label">UI/UX</span><span class="tile-num">02</span></div>
+    <div class="hero-tile" style="background:#0d0618"><i class="ti ti-social" style="font-size:48px;color:#e879f9"></i><span class="tile-label">Social</span><span class="tile-num">03</span></div>
+    <div class="hero-tile" style="background:#13100a"><i class="ti ti-file-text" style="font-size:48px;color:#fbbf24"></i><span class="tile-label">Print</span><span class="tile-num">04</span></div>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric"><div class="m-num">142<span class="m-unit">+</span></div><div class="m-label">Projects</div></div>
+  <div class="metric"><div class="m-num">58<span class="m-unit">+</span></div><div class="m-label">Clients</div></div>
+  <div class="metric"><div class="m-num">4<span class="m-unit">yr</span></div><div class="m-label">Experience</div></div>
+  <div class="metric"><div class="m-num">5<span class="m-unit">★</span></div><div class="m-label">Rating</div></div>
+</div>
+
+<div class="main-layout" id="portfolio">
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-title">Categories</div>
+      <div class="sb-item active" onclick="filterBy('all',this)"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-layout-grid"></i>All work</span><span class="sb-count" id="cnt-all">6</span></div>
+      <div class="sb-item" onclick="filterBy('brand',this)"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-palette"></i>Branding</span><span class="sb-count">2</span></div>
+      <div class="sb-item" onclick="filterBy('ui',this)"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-devices"></i>UI/UX</span><span class="sb-count">2</span></div>
+      <div class="sb-item" onclick="filterBy('social',this)"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-social"></i>Social media</span><span class="sb-count">1</span></div>
+      <div class="sb-item" onclick="filterBy('print',this)"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-file-text"></i>Print</span><span class="sb-count">1</span></div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-title">Tools</div>
+      <div class="sb-item"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-brand-figma"></i>Figma</span></div>
+      <div class="sb-item"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-brand-adobe"></i>Illustrator</span></div>
+      <div class="sb-item"><span style="display:flex;align-items:center;gap:8px"><i class="ti ti-photo"></i>Photoshop</span></div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-title">Skills</div>
+      <div style="padding:0 4px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:5px"><span>Branding</span><span>95%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin:12px 0 5px"><span>UI Design</span><span>88%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin:12px 0 5px"><span>Motion</span><span>72%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="content-header">
+      <div class="ch-left">
+        <span class="ch-title">Portfolio</span>
+        <div class="filters">
+          <button class="filter on" onclick="setFilter(this,'all')">All</button>
+          <button class="filter" onclick="setFilter(this,'brand')">Brand</button>
+          <button class="filter" onclick="setFilter(this,'ui')">UI</button>
+          <button class="filter" onclick="setFilter(this,'social')">Social</button>
+          <button class="filter" onclick="setFilter(this,'print')">Print</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="view-btn on" aria-label="Grid view"><i class="ti ti-layout-grid"></i></button>
+        <button class="view-btn" aria-label="List view"><i class="ti ti-list"></i></button>
+      </div>
+    </div>
+
+    <div class="upload-drop" id="upload" onclick="document.getElementById('fileInput').click()">
+      <div class="ud-icon"><i class="ti ti-cloud-upload"></i></div>
+      <div class="ud-title">Drop your designs here</div>
+      <div class="ud-sub">Drag & drop or <span>browse files</span> to upload</div>
+      <div class="ud-types">
+        <span class="ud-type">PNG</span><span class="ud-type">JPG</span><span class="ud-type">SVG</span><span class="ud-type">PDF</span><span class="ud-type">AI</span>
+      </div>
+    </div>
+    <input type="file" id="fileInput" style="display:none" multiple accept="image/*,.pdf,.svg" onchange="addFiles(this.files)">
+
+    <div class="gallery" id="gallery">
+      <div class="g-card" data-cat="brand"><div class="g-thumb" style="background:#0d0718"><i class="ti ti-hexagon-letter-b" style="font-size:50px;color:#a855f7"></i><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-heart"></i></button></div></div><div class="g-info"><div class="g-name">Luxe Brand Identity</div><div class="g-meta"><span>2024</span><span>Figma</span></div><span class="g-tag tag-brand">Branding</span></div></div>
+
+      <div class="g-card" data-cat="ui"><div class="g-thumb" style="background:#060e18"><i class="ti ti-layout-dashboard" style="font-size:50px;color:#60a5fa"></i><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-heart"></i></button></div></div><div class="g-info"><div class="g-name">Finance App UI</div><div class="g-meta"><span>2024</span><span>Figma</span></div><span class="g-tag tag-ui">UI/UX</span></div></div>
+
+      <div class="g-card" data-cat="social"><div class="g-thumb" style="background:#0d0618"><i class="ti ti-brand-instagram" style="font-size:50px;color:#e879f9"></i><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-heart"></i></button></div></div><div class="g-info"><div class="g-name">IG Content Pack</div><div class="g-meta"><span>2024</span><span>PS</span></div><span class="g-tag tag-social">Social</span></div></div>
+
+      <div class="g-card" data-cat="print"><div class="g-thumb" style="background:#13100a"><i class="ti ti-certificate" style="font-size:50px;color:#fbbf24"></i><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-heart"></i></button></div></div><div class="g-info"><div class="g-name">Event Poster</div><div class="g-meta"><span>2024</span><span>AI</span></div><span class="g-tag tag-print">Print</span></div></div>
+
+      <div class="g-card" data-cat="brand"><div class="g-thumb" style="background:#0d0718"><i class="ti ti-color-swatch" style="font-size:50px;color:#c084fc"></i><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-heart"></i></button></div></div><div class="g-info"><div class="g-name">Startup Logo Suite</div><div class="g-meta"><span>2023</span><span>AI</span></div><span class="g-tag tag-brand">Branding</span></div></div>
+
+      <div class="g-card" data-cat="ui"><div class="g-thumb" style="background:#060e18"><i class="ti ti-device-mobile" style="font-size:50px;color:#93c5fd"></i><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-heart"></i></button></div></div><div class="g-info"><div class="g-name">E-commerce Mobile</div><div class="g-meta"><span>2023</span><span>Figma</span></div><span class="g-tag tag-ui">UI/UX</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-strip" id="contact">
+  <div class="cs-left">
+    <div class="cs-title">Ready to create something great?</div>
+    <div class="cs-sub">Open for freelance projects and collaborations. Let's build your brand from the ground up.</div>
+    <div class="cs-links">
+      <a href="mailto:your@email.com" class="cs-link"><i class="ti ti-mail"></i>Email</a>
+      <a href="https://behance.net" target="_blank" class="cs-link"><i class="ti ti-brand-behance"></i>Behance</a>
+      <a href="https://instagram.com" target="_blank" class="cs-link"><i class="ti ti-brand-instagram"></i>Instagram</a>
+      <a href="https://linkedin.com" target="_blank" class="cs-link"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
+    </div>
+  </div>
+  <div class="cs-right" id="services">
+    <div class="sb-title" style="margin-bottom:18px">Services & Pricing</div>
+    <div class="cs-service"><span class="srv-name"><i class="ti ti-palette" style="font-size:15px"></i>Brand Identity</span><span class="srv-price">PKR 25,000+</span></div>
+    <div class="cs-service"><span class="srv-name"><i class="ti ti-devices" style="font-size:15px"></i>UI/UX Design</span><span class="srv-price">PKR 18,000+</span></div>
+    <div class="cs-service"><span class="srv-name"><i class="ti ti-social" style="font-size:15px"></i>Social Media Kit</span><span class="srv-price">PKR 8,000+</span></div>
+    <div class="cs-service"><span class="srv-name"><i class="ti ti-file-text" style="font-size:15px"></i>Print Design</span><span class="srv-price">PKR 5,000+</span></div>
+  </div>
+</div>
+
+<footer>
+  <span class="f-copy">© 2025 Design.Co — All rights reserved</span>
+  <button class="f-back" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="ti ti-arrow-up"></i> Back to top</button>
+</footer>
+
+<script>
+  function filterBy(cat, el) {
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    applyFilter(cat);
+  }
+  function setFilter(btn, cat) {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    applyFilter(cat);
+  }
+  function applyFilter(cat) {
+    document.querySelectorAll('.g-card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+  function addFiles(files) {
+    const gal = document.getElementById('gallery');
+    Array.from(files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const card = document.createElement('div');
+        card.className = 'g-card';
+        card.dataset.cat = 'new';
+        card.innerHTML = `<div class="g-thumb" style="background:#0a0a0a;padding:0"><img src="${e.target.result}" alt="${file.name}" style="width:100%;height:140px;object-fit:cover;display:block"><div class="g-overlay"><button class="g-act"><i class="ti ti-eye"></i></button><button class="g-act sec"><i class="ti ti-trash"></i></button></div></div><div class="g-info"><div class="g-name">${file.name.replace(/\.[^.]+$/,'')}</div><div class="g-meta"><span>${(file.size/1024).toFixed(0)}KB</span><span>Just now</span></div><span class="g-tag tag-new">New</span></div>`;
+        gal.prepend(card);
+      };
+      reader.readAsDataURL(file);
+    });
+    const drop = document.getElementById('upload');
+    drop.style.borderColor = '#a855f7';
+    drop.innerHTML = `<div class="ud-icon"><i class="ti ti-check"></i></div><div class="ud-title">${files.length} design(s) uploaded!</div><div class="ud-sub"><span>Click to upload more</span></div>`;
+    drop.onclick = () => document.getElementById('fileInput').click();
+  }
+
+  const uploadZone = document.getElementById('upload');
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.style.borderColor='#a855f7'; });
+  uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor=''; });
+  uploadZone.addEventListener('drop', e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+</script>
+</body>
+</html>
